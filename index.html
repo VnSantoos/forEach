@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Jogos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f2f2f2;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0066ff, #00b4ff);
+      color: white;
+      text-align: center;
+      padding: 1.2em;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      color: #0078ff;
+      margin: 0 0 10px 0;
+    }
+
+    .tag {
+      background-color: #0078ff;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin: 2px;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .info {
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      background: white;
+      padding: 15px;
+      font-size: 14px;
+      color: #555;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 Jogos Populares</h1>
+  <p>Lista de jogos com informações e estatísticas, renderizada via JavaScript (forEach).</p>
+</header>
+
+<main class="container" id="jogosContainer"></main>
+
+<footer>
+  <p>Desenvolvido por [Seu Nome] — 2025</p>
+</footer>
+
+<script>
+let dados = [  
+  {
+      "nomeJogo": "Marvel's Spider-Man: Miles Morales",
+      "tipo": ["Ação", "Aventura", "Mundo aberto"],
+      "faixaEtaria": "12 anos",
+      "qtdEstimadaGamers": 20000000,
+      "anoLancamento": 2020,
+      "preco": 249.50,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/thumb/7/74/Spider-Man_Miles_Morales_capa.png/405px-Spider-Man_Miles_Morales_capa.png"
+  },
+  {
+      "nomeJogo": "ELDEN RING",
+      "tipo": ["RPG de ação", "Mundo aberto", "Souls-like"],
+      "faixaEtaria": "16 anos",
+      "qtdEstimadaGamers": 25000000,
+      "anoLancamento": 2022,
+      "preco": 249.90,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/0/0d/Elden_Ring_capa.jpg"
+  },
+  {
+      "nomeJogo": "Baldur's Gate 3",
+      "tipo": ["RPG", "Estratégia em turnos"],
+      "faixaEtaria": "18 anos",
+      "qtdEstimadaGamers": 20000000,
+      "anoLancamento": 2023,
+      "preco": 199.99,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/1/18/Baldur%27s_Gate_III_Larian_Studios_key_art.png"
+  },
+  {
+      "nomeJogo": "Cyberpunk 2077",
+      "tipo": ["RPG de ação", "Mundo aberto", "FPS"],
+      "faixaEtaria": "18 anos",
+      "qtdEstimadaGamers": 70000000,
+      "anoLancamento": 2020,
+      "preco": 199.90,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/thumb/f/f7/Cyberpunk_2077_capa.png/405px-Cyberpunk_2077_capa.png"
+  },
+  {
+      "nomeJogo": "Hogwarts Legacy",
+      "tipo": ["RPG de ação", "Aventura", "Mundo aberto"],
+      "faixaEtaria": "12 anos",
+      "qtdEstimadaGamers": 24000000,
+      "anoLancamento": 2023,
+      "preco": 249.99,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/5/5a/Hogwarts_Legacy_capa.jpeg"
+  },
+  {
+      "nomeJogo": "Genshin Impact",
+      "tipo": ["RPG de ação", "Mundo aberto", "Gacha"],
+      "faixaEtaria": "12 anos",
+      "qtdEstimadaGamers": 65000000,
+      "anoLancamento": 2020,
+      "preco": 0.00,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/thumb/d/dd/Genshin_Impact_logo.png/500px-Genshin_Impact_logo.png"
+  },
+  {
+      "nomeJogo": "Valorant",
+      "tipo": ["Tiro tático em primeira pessoa", "FPS"],
+      "faixaEtaria": "14 anos",
+      "qtdEstimadaGamers": 28000000,
+      "anoLancamento": 2020,
+      "preco": 0.00,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/500px-Valorant_logo_-_pink_color_version.svg.png"
+  },
+  {
+      "nomeJogo": "God of War Ragnarök",
+      "tipo": ["Ação", "Aventura"],
+      "faixaEtaria": "18 anos",
+      "qtdEstimadaGamers": 15000000,
+      "anoLancamento": 2022,
+      "preco": 299.90,
+      "linkImagem": "https://upload.wikimedia.org/wikipedia/pt/a/a5/God_of_War_Ragnarök_capa.jpg"
+  }
+  // (adicione o restante dos jogos se quiser listar todos)
+];
+
+// container principal
+const container = document.getElementById("jogosContainer");
+
+// renderizar cada jogo
+dados.forEach(jogo => {
+  let precoFormatado = jogo.preco > 0 ? `R$ ${jogo.preco.toFixed(2)}` : "Gratuito";
+  let tiposHTML = jogo.tipo.map(t => `<span class='tag'>${t}</span>`).join(" ");
+  
+  container.innerHTML += `
+    <div class="card">
+      <img src="${jogo.linkImagem}" alt="${jogo.nomeJogo}">
+      <div class="card-content">
+        <h3>${jogo.nomeJogo}</h3>
+        ${tiposHTML}
+        <p class="info"><strong>Faixa etária:</strong> ${jogo.faixaEtaria}</p>
+        <p class="info"><strong>Lançamento:</strong> ${jogo.anoLancamento}</p>
+        <p class="info"><strong>Jogadores estimados:</strong> ${jogo.qtdEstimadaGamers.toLocaleString("pt-BR")}</p>
+        <p class="info"><strong>Preço:</strong> ${precoFormatado}</p>
+      </div>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
